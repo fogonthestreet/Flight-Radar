@@ -1,0 +1,31 @@
+.header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  background: white;
+  padding-top: 4%;
+}
+
+.header h2 {
+  margin: 0;
+}
+
+.circle {
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  border-radius: 50%;
+}
+
+.name {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  background: white;
+  padding-bottom: 4%;
+}
