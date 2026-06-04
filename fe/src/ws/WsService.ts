@@ -56,6 +56,7 @@ class WsService {
       }
 
       onDetailsConnectionStatusChange(false);
+      console.error(e);
     }
 
     const onOpen: OnOpen = () => {
