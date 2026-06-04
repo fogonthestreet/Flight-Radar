@@ -84,7 +84,7 @@ export const MapView = ({ objectsForRender, onSelectObject }: MapViewProps) => {
       mapInstance.remove();
       mapService.destructMap();
     };
-  }, []);
+  }, [mapService]);
 
   return <div ref={mapContainerRef} className={style.map} />;
 };
