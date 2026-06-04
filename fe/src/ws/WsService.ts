@@ -15,7 +15,7 @@ class WsService {
         return;
       }
 
-      onBasicData?.(data);
+      onBasicData(data);
     };
 
     const onClose: OnClose = (e: CloseEvent) => {
@@ -44,7 +44,7 @@ class WsService {
         return;
       }
 
-      onDetailsData?.(data);
+      onDetailsData(data);
     }
 
     const onClose: OnClose = (e: CloseEvent) => {

@@ -4,8 +4,8 @@ import {
   type AddLayerObject,
   type SourceSpecification,
 } from "maplibre-gl";
+import { useMap } from "@features/map/useMap";
 import "maplibre-gl/dist/maplibre-gl.css";
-import { mapService } from "@features/map/MapService";
 import { isGeoJSONSource } from "@features/map/guards";
 import style from "@features/map/MapView.module.css";
 
@@ -20,8 +20,7 @@ type MapViewProps = {
 
 export const MapView = ({ objectsForRender, onSelectObject }: MapViewProps) => {
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
-  const mapRef = useRef<maplibregl.Map | null>(null);
-  const mapReadyRef = useRef(false);
+  const { mapService } = useMap();
 
   const onSelectObjectHandler = useEffectEvent((id: string) => {
     onSelectObject(id);
@@ -65,8 +64,6 @@ export const MapView = ({ objectsForRender, onSelectObject }: MapViewProps) => {
         }
       });
     });
-
-    mapReadyRef.current = true;
   });
 
   useEffect(() => {
@@ -77,7 +74,6 @@ export const MapView = ({ objectsForRender, onSelectObject }: MapViewProps) => {
       style: "https://demotiles.maplibre.org/style.json",
     });
 
-    mapRef.current = mapInstance;
     mapService.setMap(mapInstance);
 
     mapInstance.on("load", () => {
@@ -87,8 +83,6 @@ export const MapView = ({ objectsForRender, onSelectObject }: MapViewProps) => {
     return () => {
       mapInstance.remove();
       mapService.destructMap();
-      mapRef.current = null;
-      mapReadyRef.current = false;
     };
   }, []);
 
